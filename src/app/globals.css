@@ -1,0 +1,203 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #050505;
+    color: #f5f7fa;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::-webkit-scrollbar {
+    width: 5px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0a0a0a;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #e50914;
+    border-radius: 4px;
+  }
+}
+
+@layer components {
+  .container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .section-title {
+    @apply text-3xl md:text-5xl font-black uppercase italic tracking-tight text-white leading-none;
+  }
+
+  .section-label {
+    @apply text-[#e50914] text-xs font-bold tracking-[0.35em] uppercase mb-3 block;
+  }
+
+  /* Buttons */
+  .btn-primary {
+    @apply inline-flex items-center justify-center px-7 py-3.5 bg-[#e50914] text-white font-bold uppercase tracking-widest text-xs rounded-sm
+           transition-all duration-300 select-none cursor-pointer
+           hover:bg-[#ff1f2d] hover:shadow-[0_0_20px_rgba(229,9,20,0.55)]
+           active:scale-95 focus:outline-none;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center px-7 py-3.5 border border-[#e50914] text-[#e50914] font-bold uppercase tracking-widest text-xs rounded-sm
+           transition-all duration-300 select-none cursor-pointer
+           hover:bg-[#e50914] hover:text-white hover:shadow-[0_0_20px_rgba(229,9,20,0.4)]
+           active:scale-95 focus:outline-none;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center px-7 py-3.5 border border-white/10 text-white/80 font-bold uppercase tracking-widest text-xs rounded-sm
+           transition-all duration-300 select-none cursor-pointer
+           hover:border-white/30 hover:text-white
+           active:scale-95 focus:outline-none;
+  }
+
+  .btn-whatsapp {
+    @apply inline-flex items-center justify-center px-7 py-3.5 bg-[#25D366] text-white font-bold uppercase tracking-widest text-xs rounded-sm
+           transition-all duration-300 select-none cursor-pointer
+           hover:bg-[#1db954] hover:shadow-[0_0_20px_rgba(37,211,102,0.4)]
+           active:scale-95 focus:outline-none;
+  }
+
+  .btn-testdrive {
+    @apply inline-flex items-center justify-center px-8 py-4 border-2 border-[#e50914] text-[#e50914] font-black uppercase tracking-widest text-sm rounded-sm
+           transition-all duration-300 select-none cursor-pointer
+           hover:bg-[#e50914] hover:text-white
+           active:scale-95 focus:outline-none;
+    animation: pulseGlow 2s ease-in-out infinite;
+  }
+
+  /* Glass card */
+  .glass-card {
+    background: rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 8px;
+  }
+
+  .glass-card-hover {
+    @apply glass-card transition-all duration-300;
+  }
+  .glass-card-hover:hover {
+    background: rgba(255, 255, 255, 0.07);
+    border-color: rgba(229, 9, 20, 0.3);
+    box-shadow: 0 0 20px rgba(229, 9, 20, 0.1);
+    transform: translateY(-2px);
+  }
+
+  /* Car image hover */
+  .car-img-wrap {
+    @apply relative overflow-hidden rounded-t-lg;
+  }
+  .car-img-wrap img {
+    transition: transform 0.5s ease, filter 0.5s ease;
+  }
+  .car-img-wrap:hover img {
+    transform: scale(1.06);
+    filter: brightness(1.08);
+  }
+  .car-img-wrap::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 2px solid transparent;
+    border-radius: inherit;
+    transition: border-color 0.3s;
+    pointer-events: none;
+    z-index: 2;
+  }
+  .car-img-wrap:hover::after {
+    border-color: rgba(229, 9, 20, 0.55);
+  }
+
+  /* Car overlay badges */
+  .car-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.75) 0%, transparent 55%);
+    opacity: 0;
+    transition: opacity 0.35s;
+    z-index: 1;
+    display: flex;
+    align-items: flex-end;
+    padding: 12px;
+    gap: 6px;
+  }
+  .car-img-wrap:hover .car-overlay {
+    opacity: 1;
+  }
+  .car-badge {
+    @apply px-2 py-1 text-[10px] font-bold uppercase tracking-wider rounded-sm
+           bg-[#e50914]/80 text-white;
+  }
+
+  /* Neon line separator */
+  .neon-line {
+    @apply h-px bg-gradient-to-r from-transparent via-[#e50914]/50 to-transparent;
+  }
+
+  /* Spec pill */
+  .spec-pill {
+    @apply glass-card px-4 py-3 flex flex-col gap-1;
+  }
+}
+
+/* Keyframes */
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 15px rgba(229, 9, 20, 0.4), 0 0 30px rgba(229, 9, 20, 0.15);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(229, 9, 20, 0.85), 0 0 60px rgba(229, 9, 20, 0.35), 0 0 90px rgba(229, 9, 20, 0.15);
+  }
+}
+
+/* Shimmer on card hover */
+.shimmer-wrap {
+  position: relative;
+  overflow: hidden;
+}
+.shimmer-wrap::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 55%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.04) 50%,
+    transparent 100%
+  );
+  transform: skewX(-15deg);
+  transition: none;
+  z-index: 10;
+  pointer-events: none;
+}
+.shimmer-wrap:hover::before {
+  animation: shimmerSlide 0.75s ease-out forwards;
+}
+@keyframes shimmerSlide {
+  to { left: 150%; }
+}
+
+/* Opacity 0 for delayed animations */
+.anim-delay-1 { opacity: 0; animation-fill-mode: both; }
+.anim-delay-2 { opacity: 0; animation-fill-mode: both; }
+.anim-delay-3 { opacity: 0; animation-fill-mode: both; }
+.anim-delay-4 { opacity: 0; animation-fill-mode: both; }
